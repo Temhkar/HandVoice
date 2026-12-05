@@ -1,0 +1,24 @@
+# HandVoice - static ASL fingerspelling + text-to-speech
+# Python 3.9 - 3.12
+#
+# mediapipe is pinned below 0.10.30: newer releases drop the legacy
+# `mp.solutions.hands` API this project uses.
+mediapipe>=0.10.14,<0.10.30
+opencv-python>=4.8
+numpy>=1.24,<2.0
+pandas>=2.0
+scikit-learn>=1.3
+joblib>=1.3
+
+# Text-to-speech.
+# Primary: Microsoft neural voices (en-US-AndrewNeural) via edge-tts, played
+# with pygame. Needs internet; the text is sent to Microsoft's TTS service.
+edge-tts>=7.0
+pygame>=2.5
+# Offline fallback: Windows SAPI through pywin32 (male "David" voice), then
+# pyttsx3 on other platforms.
+pywin32>=306; sys_platform == "win32"
+pyttsx3>=2.90
+
+# Phase 2 (not needed yet):
+# tensorflow / torch      - LSTM/GRU sequence model
